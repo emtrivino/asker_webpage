@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 const base = process.env.RESPONSIVE_BASE_URL || 'http://localhost:8000';
-const supplied = ['sMVAiCz0D3U', '3dWpDRrjYIo', 'H15EEgzzeFc', '_TFt8pRIo2k', 'rPnUEgZmB5s'];
+const supplied = ['B_L3RektLIQ', 'sMVAiCz0D3U', '3dWpDRrjYIo', 'H15EEgzzeFc', '_TFt8pRIo2k', 'rPnUEgZmB5s'];
 
 (async () => {
   const browser = await chromium.launch({channel:process.env.RESPONSIVE_BROWSER || 'chrome',headless:true});
@@ -17,7 +17,10 @@ const supplied = ['sMVAiCz0D3U', '3dWpDRrjYIo', 'H15EEgzzeFc', '_TFt8pRIo2k', 'r
     const ids = await page.locator('.video-choice').evaluateAll(choices => choices.map(c => c.dataset.videoId));
     assert.equal(ids.length, new Set(ids).size, 'No duplicate videos');
     supplied.forEach(id => assert(ids.includes(id), `Missing supplied video ${id}`));
-    assert.equal(ids.at(-1), 'sMVAiCz0D3U', 'New recording appended last');
+    assert.equal(ids[0], 'B_L3RektLIQ', 'Requested recording is first');
+    assert.equal(await page.locator('.video-choice[aria-current="true"]').getAttribute('data-video-id'), ids[0]);
+    assert.equal(await page.locator('.video-launch').getAttribute('href'), 'https://www.youtube.com/watch?v=' + ids[0]);
+    assert.equal(ids.at(-1), 'sMVAiCz0D3U', 'Oldest recording remains last');
 
     for (const width of [375, 1440]) {
       await page.setViewportSize({width,height:900});

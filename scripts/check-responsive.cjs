@@ -69,14 +69,21 @@ async function checkLayout(page, label) {
       await carousel.scrollIntoViewIfNeeded();
       const first = await page.locator('.upcoming-card:not([inert]) h3').first().textContent();
       await carousel.focus();
-      await page.keyboard.press('ArrowRight');
-      await page.waitForFunction(first => document.querySelector('.upcoming-card:not([inert]) h3').textContent !== first, first);
+      if (await page.locator('.upcoming-card[inert]').count()) {
+        await page.keyboard.press('ArrowRight');
+        await page.waitForFunction(first => document.querySelector('.upcoming-card:not([inert]) h3').textContent !== first, first);
+      }
       await page.locator('.upcoming-card:not([inert]) [data-event]').first().click();
       const dialog = page.locator('#event-dialog');
       assert(await dialog.isVisible());
       assert(await dialog.evaluate(e => e.scrollWidth <= e.clientWidth + 1));
-      await page.locator('.event-dialog-ticket').scrollIntoViewIfNeeded();
-      assert(await page.locator('.event-dialog-ticket').isVisible());
+      const ticket = page.locator('.event-dialog-ticket');
+      if (await ticket.getAttribute('href')) {
+        await ticket.scrollIntoViewIfNeeded();
+        assert(await ticket.isVisible());
+      } else {
+        assert(!(await ticket.isVisible()));
+      }
       await page.locator('.event-dialog-close').click();
       assert(!(await dialog.isVisible()));
       await page.locator('.gallery-feature').click();
@@ -110,7 +117,7 @@ async function checkLayout(page, label) {
     const fallback = await browser.newPage({ javaScriptEnabled: false, viewport: {width:320,height:568} });
     await fallback.goto(base + '/');
     assert(await fallback.locator('.nav-menu').isVisible());
-    assert.equal(await fallback.locator('.upcoming-card').count(), 4);
+    assert.equal(await fallback.locator('.upcoming-card').count(), 3);
     assert.equal(await fallback.locator('.upcoming-carousel').evaluate(e => getComputedStyle(e).overflowX), 'visible');
     await checkLayout(fallback, 'Without JavaScript');
     console.log('Navigation and all concert cards remain available without JavaScript.');
