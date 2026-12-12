@@ -84,6 +84,10 @@ async function checkLayout(page, label) {
       } else {
         assert(!(await ticket.isVisible()));
       }
+      const details = page.locator('.event-dialog-details');
+      assert.match(await details.getAttribute('href'), /^\/konserter\/[a-z0-9-]+\/$/);
+      await details.scrollIntoViewIfNeeded();
+      assert(await details.isVisible(), 'Concert page action remains available without ticket sales');
       await page.locator('.event-dialog-close').click();
       assert(!(await dialog.isVisible()));
       await page.locator('.gallery-feature').click();

@@ -64,7 +64,7 @@
       ]
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=95">
+  <link rel="stylesheet" href="styles.css?v=96">
   <link rel="stylesheet" href="content-pages.css?v=2">
 </head>
 <body class="home-page">
@@ -192,7 +192,7 @@
     </section>
 
     <dialog class="event-dialog" id="event-dialog" aria-labelledby="event-dialog-title">
-      <button class="event-dialog-close" type="button" aria-label="Lukk detaljer">×</button>
+      <div class="event-dialog-toolbar"><span>Konsertdetaljer</span><button class="event-dialog-close" type="button" aria-label="Lukk detaljer"><span>Lukk</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <div class="event-dialog-layout">
         <div class="event-dialog-media" aria-hidden="true">
           <img class="event-dialog-image" src="" alt="">
@@ -200,7 +200,7 @@
         <div class="event-dialog-content">
           <p class="event-dialog-kicker">Asker symfoniorkester <span aria-hidden="true">/</span> Konsert</p>
           <p class="event-dialog-date"></p>
-          <h2 id="event-dialog-title"></h2>
+          <h2 id="event-dialog-title" tabindex="-1"></h2>
           <a class="event-dialog-place" href="#" target="_blank" rel="noopener">
             <span class="event-dialog-place-pin" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
             <span class="event-dialog-place-name"></span>
@@ -209,7 +209,7 @@
           <p class="event-dialog-section-label">Om konserten</p>
           <div class="event-dialog-description"></div>
         </div>
-        <div class="event-dialog-footer"><a class="button button-primary event-dialog-ticket" href="#" target="_blank" rel="noopener"><span>Kjøp billetter</span><span class="event-dialog-ticket-icon" aria-hidden="true">↗</span></a></div>
+        <div class="event-dialog-footer"><a class="button button-primary event-dialog-details" href="/konserter/"><span>Åpne konsertsiden</span><span aria-hidden="true">↗</span></a><a class="button button-primary event-dialog-ticket" href="#" target="_blank" rel="noopener"><span>Kjøp billetter</span><span class="event-dialog-ticket-icon" aria-hidden="true">↗</span></a></div>
       </div>
     </dialog>
 
@@ -491,6 +491,6 @@
   </aside>
 
   <script src="cookies.js?v=3" defer></script>
-  <script src="script.js?v=58" defer></script>
+  <script src="script.js?v=59" defer></script>
 </body>
 </html>
