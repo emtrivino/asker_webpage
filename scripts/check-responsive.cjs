@@ -53,6 +53,9 @@ async function checkLayout(page, label) {
       const firstCard = await page.locator('.upcoming-card').nth(0).boundingBox();
       const secondCard = await page.locator('.upcoming-card').nth(1).boundingBox();
       assert(firstCard.y + firstCard.height <= secondCard.y, 'Desktop concerts form two wide rows');
+      await page.locator('.upcoming-card [data-event]').first().click();
+      assert(await page.locator('#event-dialog').evaluate(d => d.scrollHeight <= d.clientHeight + 1), 'Concert details fit the laptop viewport');
+      await page.locator('.event-dialog-close').click();
     }
     console.log('Full concert overview fits laptop screens, including 600px height.');
 
@@ -89,6 +92,7 @@ async function checkLayout(page, label) {
       await page.locator('.upcoming-card:not([inert]) [data-event]').first().click();
       const dialog = page.locator('#event-dialog');
       assert(await dialog.isVisible());
+      assert.equal(await dialog.evaluate(d => d.scrollTop), 0, 'Concert details open at the top');
       assert(await dialog.evaluate(e => e.scrollWidth <= e.clientWidth + 1));
       const ticket = page.locator('.event-dialog-ticket');
       if (await ticket.getAttribute('href')) {

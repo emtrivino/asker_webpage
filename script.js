@@ -90,6 +90,7 @@ if (eventDialog && typeof eventDialog.showModal === 'function') {
       place: 'Asker kirke', image: 'images/varkonsert-2027-piano.webp',
       imageAlt: 'Vårkonsert 7. mars 2027 kl. 18.00 i Asker kirke: Beethovens trippelkonsert og Eroica. Eldar Nilsen og solister fra Barratt Due. Arkivfoto: Kjell Henry Hustad',
       description: '<p>Velkommen til en helaften med Beethoven i Asker kirke, med Eldar Nilsen som dirigent og solister fra Barratt Dues musikkinstitutt.</p><h3>Program</h3><ul><li>Beethoven: Trippelkonsert i C-dur, op. 56</li><li>Beethoven: Symfoni nr. 3 (Eroica)</li></ul><dl class="event-performers"><div><dt>Dirigent</dt><dd>Eldar Nilsen</dd></div><div><dt>Solister</dt><dd>Solister fra Barratt Dues musikkinstitutt</dd></div></dl><p>Konserten markerer Barratt Dues 100-årsjubileum og 200 år siden Beethovens død.</p><p>Billettinformasjon kommer.</p>',
+      dialogDescription: '<h3>Program</h3><ul><li>Beethoven: Trippelkonsert i C-dur, op. 56</li><li>Beethoven: Symfoni nr. 3 (Eroica)</li></ul><dl class="event-performers"><div><dt>Dirigent</dt><dd>Eldar Nilsen</dd></div><div><dt>Solister</dt><dd>Solister fra Barratt Dues musikkinstitutt</dd></div></dl><p class="event-anniversary">Konserten markerer Barratt Dues 100-årsjubileum og 200 år siden Beethovens død.</p><p class="event-ticket-note">Billettinformasjon kommer.</p>',
       url: '/konserter/varkonsert-2027/'
     },
     bratsjfestival: {
@@ -113,14 +114,16 @@ if (eventDialog && typeof eventDialog.showModal === 'function') {
     placeLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.place}, Norge`)}`;
     placeLink.setAttribute('aria-label', `Vis ${item.place} i Google Maps`);
     placeLink.querySelector('.event-dialog-place-name').textContent = item.place;
-    eventDialog.querySelector('.event-dialog-description').innerHTML = item.description;
+    eventDialog.querySelector('.event-dialog-description').innerHTML = item.dialogDescription || item.description;
     const ticketLink = eventDialog.querySelector('.event-dialog-ticket');
     ticketLink.hidden = !item.ticket;
     ticketLink.closest('.event-dialog-footer').hidden = !item.ticket;
     if (item.ticket) ticketLink.href = item.ticket;
     else ticketLink.removeAttribute('href');
+    eventDialog.scrollTop = 0;
     eventDialog.showModal();
     eventDialog.querySelector('#event-dialog-title').focus({ preventScroll: true });
+    eventDialog.scrollTop = 0;
   }
   document.querySelectorAll('[data-event]').forEach((button) => {
     button.addEventListener('click', (event) => {
