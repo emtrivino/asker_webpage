@@ -107,7 +107,6 @@ if (eventDialog && typeof eventDialog.showModal === 'function') {
     image.src = item.image;
     image.alt = item.imageAlt;
     eventDialog.querySelector('.event-dialog-media').style.setProperty('--event-artwork', `url("${item.image}")`);
-    eventDialog.querySelector('.event-dialog-details').href = item.url;
     eventDialog.querySelector('#event-dialog-title').textContent = item.title;
     eventDialog.querySelector('.event-dialog-date').textContent = item.date;
     const placeLink = eventDialog.querySelector('.event-dialog-place');
@@ -117,6 +116,7 @@ if (eventDialog && typeof eventDialog.showModal === 'function') {
     eventDialog.querySelector('.event-dialog-description').innerHTML = item.description;
     const ticketLink = eventDialog.querySelector('.event-dialog-ticket');
     ticketLink.hidden = !item.ticket;
+    ticketLink.closest('.event-dialog-footer').hidden = !item.ticket;
     if (item.ticket) ticketLink.href = item.ticket;
     else ticketLink.removeAttribute('href');
     eventDialog.showModal();
