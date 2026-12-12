@@ -87,8 +87,8 @@ if (eventDialog && typeof eventDialog.showModal === 'function') {
     },
     varkonsert: {
       title: 'Vårkonsert i Asker kirke', date: 'Søndag 7. mars 2027 · kl. 18.00',
-      place: 'Asker kirke', image: 'images/varkonsert-2027.png',
-      imageAlt: 'Plakat for vårkonserten med arkivfoto av pianist og orkester',
+      place: 'Asker kirke', image: 'images/orchestra/kirkekonsert/piano.webp',
+      imageAlt: 'Pianist ved flygelet under en tidligere konsert · Foto: Kjell Henry Hustad',
       description: '<p>Velkommen til en helaften med Beethoven i Asker kirke, med Eldar Nilsen som dirigent og solister fra Barratt Dues musikkinstitutt.</p><h3>Program</h3><ul><li>Beethoven: Trippelkonsert i C-dur, op. 56</li><li>Beethoven: Symfoni nr. 3 (Eroica)</li></ul><dl class="event-performers"><div><dt>Dirigent</dt><dd>Eldar Nilsen</dd></div><div><dt>Solister</dt><dd>Solister fra Barratt Dues musikkinstitutt</dd></div></dl><p>Konserten markerer Barratt Dues 100-årsjubileum og 200 år siden Beethovens død.</p><p>Billettinformasjon kommer.</p>',
       url: '/konserter/varkonsert-2027/'
     },
