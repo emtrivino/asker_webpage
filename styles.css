@@ -1592,3 +1592,52 @@ html:not(.js) .home-page .site-header { position: relative; background: #112c37;
   .event-dialog-content { padding: 1rem 1.2rem; }
   .event-dialog-content h2 { font-size: clamp(1.65rem, 6.5vw, 2rem); }
 }
+
+/* One coherent concert sheet: heading, practical details, then the programme. */
+.event-dialog { width: min(1040px, calc(100% - 2rem)); background: #f7f8f4; }
+.event-dialog-heading {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: .3rem 1.5rem; padding: 1.15rem 1.5rem 1rem;
+}
+.event-dialog-heading .event-dialog-date { grid-column: 1; grid-row: 1; margin: 0; }
+.event-dialog-heading h2 { grid-column: 1; grid-row: 2; margin: 0; font-size: clamp(1.7rem, 2.5vw, 2.1rem); line-height: 1.12; }
+.event-dialog-heading .event-dialog-place {
+  grid-column: 2; grid-row: 1 / 3; display: inline-flex; gap: .5rem; width: auto; max-width: 100%;
+  min-height: 44px; margin: 0; padding: .3rem 0; border: 0; border-radius: 8px;
+  background: transparent; box-shadow: none;
+}
+.event-dialog-heading .event-dialog-place:hover { background: transparent; color: #216b59; }
+.event-dialog-place-action { margin-left: .5rem; }
+.event-dialog .event-dialog-media { align-self: start; display: block; padding: 0 0 1.25rem 1.5rem; background: transparent; }
+.event-dialog-media::before { content: none; }
+.event-dialog .event-dialog-image { width: 100%; height: auto; max-height: none; border-radius: 12px; box-shadow: none; }
+.event-dialog .event-dialog-content { padding: 0 1.5rem 1.25rem; background: transparent; }
+.event-dialog-description h3 { font-family: sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.event-dialog-description ul { margin-bottom: .75rem; padding: 0; list-style: none; }
+.event-dialog-description li { padding: .35rem 0; border-bottom: 1px solid #dee6df; }
+.event-dialog-description .event-performers { gap: .65rem; margin: .55rem 0 .75rem; }
+.event-dialog-description .event-performers > div { padding: .6rem .75rem; border: 0; border-radius: 10px; background: #eaf0eb; }
+.event-dialog-description .event-performers dt { margin: 0; font-size: .6rem; }
+.event-dialog-description .event-performers dd { margin-top: .25rem; }
+.event-dialog-description .event-anniversary { margin-bottom: .5rem; }
+@media (min-width: 761px) {
+  .event-dialog-layout { grid-template-columns: minmax(0, .42fr) minmax(0, .58fr); }
+  .event-dialog-media { grid-column: 1; grid-row: 1; }
+  .event-dialog-content { grid-column: 2; grid-row: 1; }
+}
+@media (min-width: 761px) and (max-height: 650px) {
+  .event-dialog-heading { padding-block: .75rem; }
+  .event-dialog-heading h2 { font-size: 1.7rem; }
+  .event-dialog .event-dialog-content { padding-bottom: 1rem; }
+}
+@media (max-width: 760px) {
+  .event-dialog { width: calc(100% - 1rem); }
+  .event-dialog-heading { grid-template-columns: minmax(0, 1fr); gap: .45rem; padding: .9rem 1.15rem .65rem; }
+  .event-dialog-heading h2 { font-size: clamp(1.6rem, 6vw, 1.9rem); }
+  .event-dialog-heading .event-dialog-place { grid-column: 1; grid-row: 3; justify-self: start; }
+  .event-dialog-layout { display: flex; flex-direction: column; }
+  .event-dialog .event-dialog-content { order: 0; width: 100%; padding: .25rem 1.15rem 1rem; }
+  .event-dialog .event-dialog-media { order: 1; width: 100%; padding: 0 1.15rem 1rem; }
+  .event-dialog .event-dialog-image { height: min(20dvh, 130px); width: 100%; object-fit: contain; background: #eaf0eb; }
+  .event-dialog-footer { order: 2; }
+}

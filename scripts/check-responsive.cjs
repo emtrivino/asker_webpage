@@ -130,6 +130,17 @@ async function checkLayout(page, label) {
     await session.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
     await touch.waitForFunction(title => document.querySelector('.upcoming-card:not([inert]) h3').textContent !== title, beforeSwipe);
     await checkLayout(touch, 'Touch mobile after swipe');
+    for (let pass = 0; pass < 2; pass++) {
+      await touch.locator('.upcoming-card:not([inert]) [data-event]').first().tap();
+      const dialog = touch.locator('#event-dialog');
+      assert(await dialog.isVisible(), 'Concert details open by touch');
+      assert.equal(await dialog.evaluate(d => d.scrollTop), 0);
+      assert(await dialog.evaluate(d => d.scrollWidth <= d.clientWidth + 1));
+      assert.match(await touch.locator('.event-dialog-place').getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/search\//);
+      await touch.locator('.event-dialog-close').tap();
+      assert(!(await dialog.isVisible()), 'Concert details close by touch');
+      if (pass === 0) await touch.goto(base + '/#kommende-konserter');
+    }
     console.log('Mobile touch menu and horizontal concert swipe passed.');
 
     const fallback = await browser.newPage({ javaScriptEnabled: false, viewport: {width:320,height:568} });
