@@ -50,6 +50,9 @@ async function checkLayout(page, label) {
       const header = await page.locator('.site-header').boundingBox();
       assert(section.y >= header.y + header.height, 'Concert heading clears the fixed header');
       assert(section.y + section.height <= viewport.height + 1, 'Entire concert overview fits a laptop screen');
+      const firstCard = await page.locator('.upcoming-card').nth(0).boundingBox();
+      const secondCard = await page.locator('.upcoming-card').nth(1).boundingBox();
+      assert(firstCard.y + firstCard.height <= secondCard.y, 'Desktop concerts form two wide rows');
     }
     console.log('Full concert overview fits laptop screens, including 600px height.');
 

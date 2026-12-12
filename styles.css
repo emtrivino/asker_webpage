@@ -1489,3 +1489,38 @@ html:not(.js) .home-page .site-header { position: relative; background: #112c37;
   .upcoming-section { padding-block: .25rem; }
   .upcoming-panel { max-width: min(1040px, max(680px, calc(150svh - 220px))); }
 }
+
+/* On desktop, two wide concert rows use the space without tall empty cards. */
+@media (min-width: 1001px) {
+  .upcoming-panel { max-width: 1280px; }
+  .upcoming-panel .upcoming-grid:has(> .upcoming-card:nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); }
+  .upcoming-carousel.is-enhanced .upcoming-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem;
+  }
+  .upcoming-carousel .upcoming-card {
+    display: grid; grid-template-columns: minmax(0, .3fr) minmax(0, .7fr);
+    align-items: stretch; border-radius: 18px;
+  }
+  .upcoming-carousel .upcoming-card > img {
+    align-self: center; width: 100%; height: auto; aspect-ratio: 1920 / 1005;
+    object-fit: contain; background: #142f39;
+  }
+  .upcoming-card-body {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-content: center; gap: .3rem 1.1rem; padding: .8rem 1.15rem;
+  }
+  .upcoming-date { grid-column: 1; grid-row: 1; margin: 0; }
+  .upcoming-carousel .upcoming-card h3 { grid-column: 1; grid-row: 2; margin: 0; font-size: 1.3rem; }
+  .upcoming-carousel .upcoming-place { grid-column: 1; grid-row: 3; margin: 0; }
+  .upcoming-carousel .upcoming-repertoire {
+    grid-column: 2; grid-row: 1 / 4; align-self: start; margin: 0;
+    padding: 0 0 0 1rem; border-top: 0; border-left: 1px solid #d4e0d8;
+    font-size: .83rem; line-height: 1.45;
+  }
+  .upcoming-performers { grid-column: 2; grid-row: 4; margin: 0; padding-left: 1rem; font-size: .78rem; }
+  .upcoming-card .gallery-photo-credit { grid-column: 1; grid-row: 4; margin: 0; align-self: end; }
+  .upcoming-carousel .upcoming-actions {
+    grid-column: 1 / -1; grid-row: 5; justify-content: flex-end; gap: .6rem; margin-top: .4rem;
+  }
+  .upcoming-actions > .button { flex: 0 1 10rem; }
+}
