@@ -43,6 +43,16 @@ async function checkLayout(page, label) {
     }
     console.log(`${checks} page/viewport layouts passed.`);
 
+    for (const viewport of [{width:1366,height:768}, {width:1280,height:720}, {width:1230,height:600}]) {
+      await page.setViewportSize(viewport);
+      await page.goto(base + '/#kommende-konserter');
+      const section = await page.locator('#kommende-konserter').boundingBox();
+      const header = await page.locator('.site-header').boundingBox();
+      assert(section.y >= header.y + header.height, 'Concert heading clears the fixed header');
+      assert(section.y + section.height <= viewport.height + 1, 'Entire concert overview fits a laptop screen');
+    }
+    console.log('Full concert overview fits laptop screens, including 600px height.');
+
     for (const viewport of [{width:320,height:568}, {width:844,height:390}, {width:1440,height:900}]) {
       await page.setViewportSize(viewport);
       await page.goto(base + '/');
